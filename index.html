@@ -60,7 +60,6 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:22px;lin
   border-bottom:1px solid var(--hair);background:none;padding:10px 14px;cursor:pointer}
 .hits button:last-child{border-bottom:0}
 .hits small{display:block;color:var(--muted);font-size:14px}
-  color:var(--muted);text-decoration:none;font-weight:600;border:1.5px solid var(--rule)}
 
 /* ---- evidence ---- */
 .ev{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;
@@ -124,9 +123,7 @@ h2.sec{font-family:"Source Serif 4",Georgia,serif;font-size:22px;margin:26px 0 6
   .fade{animation:fade .26s cubic-bezier(.2,.7,.2,1) both}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .pc{transition:border-color .16s ease,transform .16s cubic-bezier(.2,.7,.2,1)}
-  .pc:active{transform:scale(.99)}
-}
-.roomhead{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 8px;
+  .pc:active{transform:scale(.99)}}.roomhead{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 8px;
   border-bottom:1px solid var(--hair);margin-bottom:12px}
 .roomhead h2{font-family:"Source Serif 4",Georgia,serif;font-size:21px;margin:0;font-weight:600}
 .roomhead .sub{font-size:15px;color:var(--muted);margin-top:2px}
@@ -139,13 +136,7 @@ h2.sec{font-family:"Source Serif 4",Georgia,serif;font-size:22px;margin:26px 0 6
 .ribbon{display:flex;gap:4px;overflow-x:auto;padding:8px 0 10px}
 .ribbon button{flex:none;min-height:44px;padding:0 13px;border-radius:9px;border:1.5px solid var(--rule);
   background:var(--paper);font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
-.ribbon button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(22,33,43,.22);z-index:55;
-  padding:12px 16px 34px;transform:translateY(102%);visibility:hidden}
-@media (prefers-reduced-motion:no-preference){
-  .sheet{transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility .3s}}
-  border:1.5px solid var(--rule);background:var(--paper);cursor:pointer}
-/* ========== Explore Your Family Lineage: the card flow ========== */
+.ribbon button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}/* ========== Explore Your Family Lineage: the card flow ========== */
 .deck{position:fixed;inset:0;z-index:70;background:var(--ink);color:#fff;display:flex;
   flex-direction:column;padding:10px 0 0}
 .deck .segs{display:flex;gap:4px;padding:0 14px 12px;flex:none}
@@ -282,6 +273,36 @@ h2.sec{font-family:"Source Serif 4",Georgia,serif;font-size:22px;margin:26px 0 6
 .gone .killer{border-left:3px solid var(--ev-v);padding-left:13px}
 .deck .gonecard{font-size:17px;line-height:1.5;margin:6px 0 0;max-width:40ch}
 .deck .gonelist{margin:10px 0 0;padding-left:20px;font-size:17px;line-height:1.6}
+
+/* ---- who are you: the opening prompt ---- */
+.hello{position:fixed;inset:0;z-index:90;background:rgba(22,33,43,.72);
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.hello[hidden]{display:none}
+.hellobox{background:var(--paper);border-radius:18px;max-width:430px;width:100%;
+  max-height:92vh;overflow:auto;padding:22px 20px 18px;
+  box-shadow:0 18px 60px rgba(22,33,43,.4)}
+.hellobox h2{font-family:"Source Serif 4",Georgia,serif;font-size:25px;line-height:1.15;
+  margin:0 0 7px}
+.hellobox .lede{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 16px}
+.hellobox label{display:block;font-size:15px;font-weight:700;margin:0 0 5px}
+.hellobox .hint{font-weight:500;color:var(--muted)}
+.hellobox input{width:100%;min-height:48px;padding:0 12px;font:inherit;font-size:16px;
+  border:1.5px solid var(--rule);border-radius:11px;background:#fff;margin:0 0 14px}
+.hellobox input:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.hellonote{background:#F1EBDA;border:1.5px solid #C8B98E;border-radius:11px;
+  padding:11px 13px;font-size:14px;line-height:1.5;margin:2px 0 16px}
+.helloact{display:flex;gap:9px;flex-wrap:wrap}
+.helloact button{flex:1;min-width:130px;min-height:50px;border-radius:12px;font:inherit;
+  font-size:16px;font-weight:700;cursor:pointer;border:1.5px solid var(--ink);
+  background:var(--paper);color:var(--ink)}
+.helloact button.go{background:var(--ink);color:#fff}
+.hellopick{display:grid;gap:8px;margin:0 0 15px}
+.hellopick button{text-align:left;width:100%;background:var(--paper);cursor:pointer;
+  border:1.5px solid var(--rule);border-radius:12px;padding:11px 13px;font:inherit;font-size:16px}
+.hellopick button b{display:block;font-size:17px}
+.hellopick button small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.whoami{min-height:44px;padding:0 13px;border-radius:9px;border:1.5px solid var(--rule);
+  background:var(--paper);font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
 
 </style>
 </head>
@@ -2341,6 +2362,185 @@ if (INTERACTIVE){
   });
   entrance();
 }
+
+
+/* ============ WHO ARE YOU ============
+   An opening prompt that asks the visitor's name and birthday so the page can
+   find them in the tree and open at their own place in it.
+
+   Two things this deliberately does NOT do. It never sends what is typed
+   anywhere: the page has no server, and the answer is kept only in this
+   browser. And it never treats a non-match as an error, because on the public
+   build living people are not named at all, so most relatives who type their
+   own name will correctly find nothing. */
+(function(){
+  if (typeof INTERACTIVE === 'undefined' || !INTERACTIVE) return;
+  const KEY = 'judinTreeVisitor';
+  const SIDES = [['judin', 'Rob\u2019s family'], ['booth', 'Brianna\u2019s family']];
+  const norm = s => String(s == null ? '' : s).toLowerCase()
+    .replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  function store(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function recall(){
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  /* Rank everyone whose name contains every word typed. A birthday within three
+     years pulls a candidate up; one far away pushes it down but never removes
+     it, since recorded dates are often wrong by a year or two. */
+  function candidates(name, year){
+    const toks = norm(name).split(' ').filter(t => t.length > 1);
+    if (!toks.length) return [];
+    const want = norm(name), out = [];
+    SIDES.forEach(function(pair){
+      const key = pair[0];
+      Object.keys(DATA.trees[key].people).forEach(function(id){
+        const p = DATA.trees[key].people[id], n = norm(p.name);
+        if (!n || !toks.every(t => n.indexOf(t) >= 0)) return;
+        let score = (n === want) ? 0 : 2;
+        const y = yearOf(p);
+        if (year && y){ const d = Math.abs(y - year); score += (d <= 3) ? -2 : 5; }
+        out.push({p: p, side: key, label: pair[1], score: score});
+      });
+    });
+    return out.sort((a, b) => a.score - b.score).slice(0, 6);
+  }
+
+  const wrap = document.createElement('div');
+  wrap.className = 'hello';
+  wrap.hidden = true;
+  wrap.setAttribute('role', 'dialog');
+  wrap.setAttribute('aria-modal', 'true');
+  wrap.setAttribute('aria-labelledby', 'hellotitle');
+  document.body.appendChild(wrap);
+
+  let lastFocus = null;
+
+  function close(){
+    wrap.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function open(){
+    lastFocus = document.activeElement;
+    document.body.style.overflow = 'hidden';
+    wrap.hidden = false;
+    askForm();
+  }
+
+  function askForm(){
+    const saved = recall() || {};
+    wrap.innerHTML =
+      '<div class="hellobox">'
+      + '<h2 id="hellotitle">Who is visiting?</h2>'
+      + '<p class="lede">Tell the tree your name and it will look for you in it, '
+      + 'and open at your own place in the family.</p>'
+      + '<label for="hname">Your name</label>'
+      + '<input id="hname" type="text" autocomplete="name" placeholder="First and last name" '
+      + 'value="' + esc(saved.name || '') + '">'
+      + '<label for="hdob">Your birthday <span class="hint">\u2014 optional, '
+      + 'and only used to tell apart two people with the same name</span></label>'
+      + '<input id="hdob" type="date" value="' + esc(saved.dob || '') + '">'
+      + '<p class="hellonote">This stays in your own browser. Nothing you type here is '
+      + 'sent anywhere, and no one else can see it. You can clear it at any time with '
+      + '<strong>Not you?</strong> at the top of the page.</p>'
+      + '<div class="helloact">'
+      + '<button type="button" class="go" id="hgo">Find me</button>'
+      + '<button type="button" id="hskip">Just look around</button>'
+      + '</div></div>';
+    const nameEl = wrap.querySelector('#hname');
+    nameEl.focus();
+    wrap.querySelector('#hskip').onclick = function(){ store({skipped: true}); close(); };
+    wrap.querySelector('#hgo').onclick = submit;
+    nameEl.onkeydown = function(e){ if (e.key === 'Enter') submit(); };
+    wrap.querySelector('#hdob').onkeydown = function(e){ if (e.key === 'Enter') submit(); };
+  }
+
+  function submit(){
+    const name = wrap.querySelector('#hname').value.trim();
+    const dob = wrap.querySelector('#hdob').value;
+    if (!name){ wrap.querySelector('#hname').focus(); return; }
+    const year = dob ? +dob.slice(0, 4) : null;
+    showResult(name, dob, candidates(name, year));
+  }
+
+  function showResult(name, dob, list){
+    const first = name.split(/\s+/)[0];
+    let html = '<div class="hellobox"><h2 id="hellotitle">';
+    if (list.length){
+      html += 'Is this you?</h2>'
+        + '<p class="lede">These are the people in the tree whose names match '
+        + esc(name) + '.</p><div class="hellopick">';
+      list.forEach(function(c, i){
+        html += '<button type="button" data-i="' + i + '"><b>' + esc(c.p.name) + '</b>'
+          + '<small>' + esc(c.p.dates || 'dates not recorded')
+          + (c.p.place ? ' \u00b7 ' + esc(c.p.place) : '')
+          + ' \u00b7 ' + esc(c.label) + '</small></button>';
+      });
+      html += '</div>';
+    } else {
+      html += 'Hello, ' + esc(first) + '</h2>'
+        + '<p class="lede">No one in the tree matches that name, and on this page '
+        + 'that is the expected answer for anyone living: living relatives are not '
+        + 'named here, so they cannot be found by searching. Everyone further back '
+        + 'is here in full.</p>';
+    }
+    html += '<div class="helloact">'
+      + '<button type="button" class="go" id="hdone">'
+      + (list.length ? 'None of these' : 'Start exploring') + '</button>'
+      + '<button type="button" id="hback">Back</button>'
+      + '</div></div>';
+    wrap.innerHTML = html;
+    wrap.querySelectorAll('.hellopick button').forEach(function(b){
+      b.onclick = function(){
+        const c = list[+b.dataset.i];
+        store({name: name, dob: dob, id: c.p.id, side: c.side, label: c.p.name});
+        close();
+        if (typeof SIDE !== 'undefined' && SIDE !== c.side){
+          const sw = document.querySelector('.switch button[data-side="' + c.side + '"]');
+          if (sw) sw.click();
+        }
+        badge();
+        if (window.openPerson) window.openPerson(c.p.id);
+      };
+    });
+    wrap.querySelector('#hdone').onclick = function(){
+      store({name: name, dob: dob, id: null});
+      close();
+      badge();
+      if (typeof announce === 'function') announce('Welcome, ' + first);
+    };
+    wrap.querySelector('#hback').onclick = askForm;
+    const f = wrap.querySelector('.hellopick button, #hdone');
+    if (f) f.focus();
+  }
+
+  /* A way back in, so a visitor is never stuck as the wrong person. */
+  function badge(){
+    const utils = document.querySelector('.utils');
+    if (!utils) return;
+    let b = document.getElementById('whoami');
+    const who = recall();
+    if (!b){
+      b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'whoami';
+      b.className = 'whoami';
+      b.onclick = open;
+      utils.appendChild(b);
+    }
+    b.textContent = (who && who.name) ? 'Not ' + who.name.split(/\s+/)[0] + '?' : 'Who am I?';
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !wrap.hidden) close();
+  });
+  wrap.addEventListener('click', function(e){ if (e.target === wrap) close(); });
+
+  badge();
+  if (!recall()) open();
+})();
 
 </script>
 </body>
